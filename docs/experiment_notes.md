@@ -81,4 +81,4 @@ We evaluated direct forecasts of hourly mean mechanical/cooling-plant auxiliary 
 
 Run the [setup and CLI commands](../README.md) with the two files identified by SHA-256 in the audit. Two full runs produced byte-identical metrics and predictions. The selected traces cover January 1–7 inclusive. PNGs are generated locally and the corresponding SVGs are included in the repository.
 
-Confirm the March meter history with the data provider. A subsequent rolling-retraining study could test how quickly models adapt following a level change. It would answer a different operational question from this fixed annual holdout. Extrapolation to dedicated AI facilities requires independent validation.
+Confirm the March meter history with the data provider. The [monthly expanding-window follow-up](monthly_retraining.md) evaluates adaptation on these same test hours. Extrapolation to dedicated AI facilities requires independent validation.

@@ -14,3 +14,6 @@ results/*
 results/figures/*
 !results/figures/*.svg
 !results/figures/temperature_bins.csv
+!results/monthly/
+!results/comparison/
+results/**/*.png

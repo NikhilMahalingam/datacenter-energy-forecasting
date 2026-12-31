@@ -77,7 +77,10 @@ def skill_plot(metrics: pd.DataFrame, directory: Path) -> None:
                            label="Fold" if i == 0 else None)
             ax.scatter(pooled, [i], color="#0072B2", marker="D", s=24, label="Pooled" if i == 0 else None)
             value = pooled.iloc[0]
-            if pd.notna(value):
+            if len(fold) > 1 and pd.notna(value):
+                ax.text(0.98, i, f"{value:.3f}", transform=ax.get_yaxis_transform(),
+                        va="center", ha="right", fontsize=8)
+            elif pd.notna(value):
                 ax.annotate(f"{value:.3f}", (value, i), xytext=(7, 0), textcoords="offset points",
                             va="center", fontsize=8)
         ax.margins(x=0.35, y=0.1)

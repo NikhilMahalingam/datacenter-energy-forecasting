@@ -2,6 +2,12 @@
 
 Direct 1-hour and 24-hour forecasts of mean mechanical/cooling-plant auxiliary power at the National Laboratory of the Rockies ESIF high-performance computing facility.
 
+## Monthly retraining follow-up
+
+On the same 2024 hours, monthly refitting reduced weather-enabled boosting MAE from 91.44 to 9.74 kW at one hour and from 100.07 to 22.23 kW at 24 hours. Persistence still had the lowest pooled MAE. [March HVAC investigation, paired comparison and reproduction commands](docs/monthly_retraining.md)
+
+![Monthly error comparison](results/comparison/retraining.svg)
+
 ## 2024 holdout results
 
 Persistence gave the lowest mean absolute error at both horizons. The study used one fixed model per horizon and feature set, with training and tuning confined to earlier data.
