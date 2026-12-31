@@ -10,7 +10,7 @@ from threadpoolctl import threadpool_limits
 
 from .data import TARGETS, input_path, prepare, write_json
 from .download import CATALOG, LICENSE
-from .evaluation import evaluation_folds, scores, split
+from .evaluation import Fold, evaluation_folds, scores, split
 from .features import BASELINES, HORIZONS, forecast_table, historical_features
 from .models import fit_predict
 
@@ -35,6 +35,14 @@ def configurations(config: dict) -> None:
 def evaluate(hourly: pd.DataFrame, config: dict):
     configurations(config)
     scheme, folds = evaluation_folds(hourly, config["initial_months"], config["year_completeness"])
+    if config.get("monthly_retraining", False):
+        if scheme != "last_complete_year":
+            raise ValueError("Monthly comparison requires a qualifying annual holdout")
+        # Partition the same target year. split() enforces the embargo at each first issue.
+        boundaries = pd.date_range(folds[0].start, folds[0].end, freq="MS")
+        folds = [Fold(start.strftime("%Y-%m"), start, end)
+                 for start, end in zip(boundaries, boundaries[1:])]
+        scheme = "monthly_expanding"
     groups = historical_features(hourly)
     features = groups["power"].join(groups["weather"])
     sets = {"power": groups["power"].columns.tolist(),
