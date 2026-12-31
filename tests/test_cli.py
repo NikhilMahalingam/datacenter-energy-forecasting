@@ -29,7 +29,7 @@ def test_cli_from_manual_files_to_figures(tmp_path, monkeypatch):
     metadata = json.loads((results / "run_metadata.json").read_text())
     predictions = pd.read_csv(results / "test_predictions.csv")
     assert metadata["audit"]["power"]["rows"] == len(fixture)
-    assert metadata["target_fields_kw"] == ["cooling_kw"]
+    assert metadata["target_fields_kw"] == ["cooling_kw", "hvac_kw", "pump_kw"]
     assert set(predictions.horizon_hours) == {1, 24}
     assert (processed / "hourly.parquet").is_file()
     assert (results / "metrics.csv").is_file()

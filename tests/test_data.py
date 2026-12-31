@@ -56,3 +56,15 @@ def test_prepare_and_accounting(tmp_path):
     residuals = report["pue_accounting"]["absolute_pue_residual"]
     assert residuals["including_pump"]["median"] == pytest.approx(0)
     assert residuals["excluding_pump"]["median"] == pytest.approx(0.05)
+
+
+def test_browser_filenames_and_released_weather_schema(tmp_path):
+    from esif_forecasting.data import WEATHER, input_path
+
+    for kind, series in (("power", "PUE"), ("weather", "outside")):
+        path = tmp_path / f"esif.influx.buildingData.{series}.combined.parquet"
+        path.touch()
+        assert input_path(tmp_path, kind, None) == path
+    raw = pd.DataFrame({"ts": ["2024-01-01"], "outdoor_air_temp": [32.0],
+                        "outdoor_air_humidity": [70.0]})
+    assert validate(raw, WEATHER)[WEATHER].iloc[0].tolist() == [32.0, 70.0]

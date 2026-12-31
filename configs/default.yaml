@@ -1,7 +1,7 @@
 data_dir: data/raw
 processed_dir: data/processed
 results_dir: results
-target: cooling_meter
+target: mechanical
 minimum_hour_fraction: 0.75
 horizon_hours: [1, 24]
 initial_months: 4

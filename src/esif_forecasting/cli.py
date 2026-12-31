@@ -15,7 +15,7 @@ def main() -> None:
         subparser.add_argument("--data-dir", type=Path, default=Path("data/raw"))
         subparser.add_argument("--power", type=Path)
         subparser.add_argument("--weather", type=Path)
-        subparser.add_argument("--target", choices=TARGETS, default="cooling_meter")
+        subparser.add_argument("--target", choices=TARGETS, default="mechanical")
     commands.choices["inspect"].add_argument(
         "--audit", type=Path, default=Path("data/processed/audit.json"))
     commands.choices["baseline"].add_argument(

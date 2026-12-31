@@ -24,6 +24,12 @@ def input_path(directory: Path, kind: str, explicit: Path | None) -> Path:
         path = directory / name
         if path.is_file():
             return path
+    # Browser downloads can omit the catalog timestamp and version suffix.
+    series = "PUE" if kind == "power" else "outside"
+    for extension in ("parquet", "csv.zip", "csv"):
+        path = directory / f"esif.influx.buildingData.{series}.combined.{extension}"
+        if path.is_file():
+            return path
     raise FileNotFoundError(f"Missing {kind} in {directory}. Run download or pass --{kind} PATH.")
 
 
@@ -36,6 +42,9 @@ def read_table(path: Path) -> pd.DataFrame:
 
 
 def validate(raw: pd.DataFrame, required: list[str]) -> pd.DataFrame:
+    # The released Parquet weather fields use "outdoor" in place of "outside".
+    aliases = {name.replace("outside", "outdoor"): name for name in WEATHER if name not in raw}
+    raw = raw.rename(columns=aliases)
     missing = set(["ts", *required]) - set(raw)
     if missing:
         raise ValueError(f"Missing required columns: {sorted(missing)}")
@@ -55,7 +64,9 @@ def validate(raw: pd.DataFrame, required: list[str]) -> pd.DataFrame:
 
 def clean(frame: pd.DataFrame, columns: list[str]) -> pd.DataFrame:
     # Retain exact repeats once. Discard timestamps with conflicting records.
-    frame = frame.drop_duplicates().drop_duplicates("ts", keep=False).set_index("ts").sort_index()
+    if frame["ts"].duplicated().any():
+        frame = frame.drop_duplicates().drop_duplicates("ts", keep=False)
+    frame = frame.set_index("ts").sort_index()
     frame = frame[columns].replace([np.inf, -np.inf], np.nan)
     for column in columns:
         if column.endswith("_kw"):
@@ -83,14 +94,15 @@ def audit(raw: pd.DataFrame, frame: pd.DataFrame, path: Path) -> dict:
     unique = pd.DatetimeIndex(frame["ts"].unique()).sort_values()
     intervals = unique.to_series().diff().dropna()
     numeric = frame.select_dtypes(include="number")
+    repeats = frame.loc[frame["ts"].duplicated(keep=False)]
     return {
         **provenance(path), "rows": len(frame), "dtypes": raw.dtypes.astype(str).to_dict(),
         "start": str(unique.min()), "end": str(unique.max()), "timezone": str(unique.tz),
         "coverage_years": (unique.max() - unique.min()) / pd.Timedelta(days=365.25),
         "monotonic_input": frame["ts"].is_monotonic_increasing,
-        "exact_duplicate_rows": int(frame.duplicated().sum()),
+        "exact_duplicate_rows": int(repeats.duplicated().sum()),
         "duplicate_timestamp_rows": int(frame["ts"].duplicated(keep=False).sum()),
-        "conflicting_timestamps": int(frame.drop_duplicates()["ts"].duplicated().sum()),
+        "conflicting_timestamps": int(repeats.drop_duplicates()["ts"].duplicated().sum()),
         "missing": frame.isna().sum().to_dict(),
         "infinite": np.isinf(numeric).sum().to_dict(),
         "negative": (numeric < 0).sum().to_dict(),
@@ -155,6 +167,8 @@ def prepare(power_path: Path, weather_path: Path, target: str,
     if str(power.index.tz) != str(weather.index.tz):
         raise ValueError("Power and weather timestamps must use the same timezone")
     reports["exact_raw_timestamp_matches"] = len(power.index.intersection(weather.index))
+    # Limit the weather grid to the power record, excluding the isolated epoch row.
+    weather = weather.loc[power.index.min().floor("h"):power.index.max().ceil("h")]
     power, weather = hourly(power, minimum_fraction), hourly(weather, minimum_fraction)
     frame = power.join(weather)
     frame["target_kw"] = frame[TARGETS[target]].sum(axis=1, min_count=len(TARGETS[target]))
