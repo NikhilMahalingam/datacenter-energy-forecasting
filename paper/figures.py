@@ -95,7 +95,26 @@ def monthly_differences():
     save(fig, "monthly")
 
 
+def load_deciles():
+    data = pd.read_csv(RESULTS / "extensions/deciles.csv")
+    fig, axes = plt.subplots(2, 1, figsize=(3.5, 2.55), sharex=True, layout="constrained")
+    for ax, horizon in zip(axes, [1, 24]):
+        sample = data[(data.year == 2025) & (data.horizon == horizon)]
+        for signal, label, color, marker in [("persistence", "At issue", BLUE, "o"),
+                                             ("actual_kw", "At target", ORANGE, "s")]:
+            rows = sample[sample.signal == signal]
+            ax.plot(rows.decile, rows.ridge - rows.persistence, color=color, marker=marker,
+                    ms=3, lw=1, label=label, ls="--" if signal == "actual_kw" else "-")
+        ax.axhline(0, color="0.3", lw=0.6)
+        ax.grid(axis="y", color="0.9", lw=0.5)
+        ax.set_ylabel(f"{horizon} h (kW)")
+    axes[0].legend(ncols=2, loc="lower left", frameon=False, handlelength=1.5)
+    axes[1].set(xticks=range(1, 11), xlabel="Mechanical load decile (low to high)")
+    save(fig, "deciles")
+
+
 if __name__ == "__main__":
+    load_deciles()
     monthly_differences()
     transition()
     adaptation()
