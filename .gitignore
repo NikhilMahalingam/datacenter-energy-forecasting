@@ -19,3 +19,4 @@ results/figures/*
 !results/2025/
 !results/validation/
 results/**/*.png
+!results/extensions/
