@@ -4,13 +4,19 @@ Direct 1-hour and 24-hour forecasts of mean mechanical/cooling-plant auxiliary p
 
 ## IEEE conference paper
 
-[Read the four-page paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Figure script](paper/figures.py)
+[Read the five-page paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Figure script](paper/figures.py)
 
 From the repository root, run `tectonic paper/main.tex` to rebuild the PDF with the included figures. To regenerate the figures first, install the project dependencies and run `python paper/figures.py`. The script reads the committed result tables and requires no raw telemetry.
 
-## January–July 2025 validation
+## Robustness and operating trade-offs
 
-Monthly Ridge with weather reduced mean absolute error relative to persistence by 6.75% at one hour and 3.42% at 24 hours. The paired 95% intervals excluded zero across three-, seven- and fourteen-day blocks. Fixed Ridge achieved similar accuracy. Persistence had the lowest MAE during the corresponding months of 2024. [Paper notes, limitations and reproduction commands](docs/validation_results.md) · [Period metrics](results/validation/period_metrics.csv) · [Bootstrap intervals](results/validation/mae_intervals.csv)
+[Reproduce the extensions](docs/extensions.md) · [Results](results/extensions/) · [Citation checks](docs/sources.md)
+
+After adjustment across 16 original comparisons, only the one-hour Ridge advantage over persistence remained clear in 2025. Day-ahead Ridge reduced average absolute error but increased mean shortfall. Forecasting changes sharply reduced the error of boosted trees in the shift period. These follow-up analyses reuse both evaluation periods.
+
+## Original January–July 2025 validation
+
+Monthly Ridge with weather reduced mean absolute error relative to persistence by 6.75% at one hour and 3.42% at 24 hours. The pointwise paired 95% intervals excluded zero across three-, seven- and fourteen-day blocks. Fixed Ridge achieved similar accuracy. Persistence had the lowest MAE during the corresponding months of 2024. [Paper notes, limitations and reproduction commands](docs/validation_results.md) · [Period metrics](results/validation/period_metrics.csv) · [Bootstrap intervals](results/validation/mae_intervals.csv)
 
 ![Ridge minus persistence on the same months in both years](results/validation/ridge_intervals.svg)
 
