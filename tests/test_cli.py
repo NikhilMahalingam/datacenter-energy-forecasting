@@ -34,7 +34,8 @@ def test_cli_from_manual_files_to_figures(tmp_path, monkeypatch):
     assert (processed / "hourly.parquet").is_file()
     assert (results / "metrics.csv").is_file()
     for name in ("forecast_1h", "forecast_24h", "mae_skill", "weather_ablation",
-                 "auxiliary_power_vs_temperature"):
+                 "auxiliary_power_vs_temperature", "monthly_forecasts"):
+        assert (results / "figures" / f"{name}.svg").is_file()
         assert (results / "figures" / f"{name}.png").read_bytes().startswith(b"\x89PNG")
     assert set(metadata["figure_intervals"]) == {"1", "24"}
 

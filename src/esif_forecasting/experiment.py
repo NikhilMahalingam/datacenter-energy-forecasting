@@ -42,6 +42,7 @@ def evaluate(hourly: pd.DataFrame, config: dict):
     predictions, records = [], []
     for horizon in config["horizon_hours"]:
         observations = forecast_table(hourly, horizon)
+        # Use one complete-case mask for both baselines and both feature sets.
         frame = observations.join(features).dropna()
         horizon_results = []
         for fold in folds:
@@ -60,6 +61,10 @@ def evaluate(hourly: pd.DataFrame, config: dict):
                 raise ValueError(f"Insufficient training history for {fold.name}, h={horizon}")
             detail.update(train_first_issue=str(train.index[0]), train_last_issue=str(train.index[-1]),
                           train_last_label=str(train["target_end"].max()), tuning={})
+            # Compare test levels with labels available to this fitted model only.
+            maximum = float(train["actual_kw"].max())
+            detail["train_max_kw"] = maximum
+            detail["test_above_train_max"] = int((test["actual_kw"] > maximum).sum())
             output = test[observations.columns].copy()
             for model, parameter in MODEL_PARAMETERS.items():
                 for feature_set, columns in sets.items():
