@@ -1,0 +1,191 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,graphicx,cite}
+\usepackage[hyphens]{url}
+\urlstyle{same}
+\begin{document}
+\title{Forecasting Mechanical Auxiliary Power Across a Load Shift in an HPC Data Center}
+\author{\IEEEauthorblockN{Rusheen Patel, Nikhil Mahalingam, and Aadi Patel}
+\IEEEauthorblockA{Department of Electrical and Computer Engineering, Rutgers University--New Brunswick}}
+\maketitle
+
+\begin{abstract}
+We compared learned forecasts of hourly mechanical power at a high-performance computing facility with persistence, which carries forward the latest measured load. In March 2024, median recorded heating, ventilation, and air conditioning (HVAC) power rose from 12.1 to 202.1~kW across two 14-day windows. Monthly retraining reduced the full-year one-hour mean absolute error of weather-enabled gradient boosting from 91.44 to 9.74~kW, yet persistence achieved 1.56~kW. In January--July 2025, monthly ridge regression with weather improved on persistence by 6.75\% at one hour and 3.42\% at 24 hours. Paired block-bootstrap intervals excluded zero at both horizons. Fixed ridge regression performed nearly as well. Model rankings changed across operating periods.
+\end{abstract}
+\begin{IEEEkeywords}
+data centers, load forecasting, cooling systems, time series, energy management
+\end{IEEEkeywords}
+
+\section{Introduction}
+The International Energy Agency estimated that data centers worldwide consumed 415~TWh in 2024 and projected about 945~TWh in 2030 in its 2025 assessment~\cite{iea}. These totals include all workloads. For U.S. AI servers specifically, Xiao \emph{et al.} modeled an annual water footprint of 731--1,125 million m$^3$ and additional annual emissions of 24--44~Mt CO$_2$ equivalent under 2024--2030 expansion scenarios~\cite{xiao}. The estimates depend on siting, electricity supply, and deployment scale. Facility operators also need to know how much power to reserve each hour.
+
+We examine the contribution of mechanical equipment to that load at the Energy Systems Integration Facility (ESIF), a high-performance computing (HPC) data center. A prediction in kilowatts can enter a facility load budget directly. Power usage effectiveness (PUE), the ratio of total facility power to information technology (IT) power, answers a different question. For instance, a decline in IT load can raise PUE even when auxiliary power stays constant.
+
+Gao used neural networks and operating data to model PUE at Google facilities~\cite{gao}. Li \emph{et al.} combined physical and neural models to predict the energy use of a cooling system~\cite{li}. An open-source ESIF project evaluated PUE forecasts with walk-forward validation and flagged a shift in late March 2024~\cite{prior}. We examine the component meters around that date and ask two questions. How quickly does monthly retraining improve forecasts after the recorded load changes? Does the improvement translate into lower error than carrying forward the latest measurement?
+
+We compare fixed and expanding-window fits at the same forecast times, then repeat the comparison in a later period.
+
+\section{Measurements and Forecast Design}
+\subsection{Electrical boundary and sampling}
+We obtained the public ESIF power and weather records from Clark and Strelka through the National Laboratory of the Rockies (NLR)~\cite{data}. We use NLR's meter definitions~\cite{meters} to define hourly mean mechanical auxiliary power as
+\begin{equation}
+ y_t = C_t + H_t + P_t \quad \text{(kW)}.
+\end{equation}
+Here $C_t$ includes outdoor cooling fans, freeze-protection pipe heaters, and the tower filter pump. Heating, ventilation, and air conditioning (HVAC) power $H_t$ covers fan walls, electrical-room fan coils, and makeup air. Water-loop and boost pump power $P_t$ excludes the 2.67~kW filter pump allocation already in $C_t$. This boundary includes cold-weather protection as well as heat removal.
+
+We checked the sum against reported PUE using 4,432,570 complete records with positive IT power and nonnegative power readings. Adding plugs and lighting to the three components, dividing by IT power, and adding one gave a median absolute PUE discrepancy of 0.00018. Omitting $P_t$ raised it to 0.01123. This checks accounting consistency. The shared meters preclude independent calibration from PUE.
+
+The power file contains 4.57 million records from November 2015 through August 2025. Weather observations begin in June 2016 after one isolated zero record dated 1970. Both series have a modal sampling interval of 60~s, but their timestamps seldom match exactly. We retain the supplied clock because the files specify no time zone. After excluding negative power and nonfinite values, we average each signal separately over clock hours with at least 45 valid samples. We join on hour ends and leave gaps unfilled. Of 85,922 grid hours, 72,286 have a valid target and 57,443 also have IT load, temperature, and relative humidity.
+
+\subsection{Forecast timing and predictors}
+Let $y_t$ denote the mean over $[t-1,t)$, with time in hours. At issue time $t$ we predict $y_{t+h}$ directly for $h\in\{1,24\}$. A forecast issued at 09:00 thus covers 09:00--10:00 that day or 08:00--09:00 the next day. We assume completed measurements are available at issue time. Following the use of simple benchmarks in forecast evaluation~\cite{eval}, we compare
+\begin{equation}
+ \hat y^{\rm pers}_{t+h}=y_t,\qquad
+ \hat y^{\rm day}_{t+h}=y_{t+h-24}.
+\end{equation}
+Persistence and the previous-day benchmark coincide at 24 hours.
+
+Both learned models use IT and auxiliary power at lags 0, 1, 2, 3, 6, and 24 hours, trailing 6- and 24-hour means, and sine and cosine terms for hour and weekday. Weather variants add the same lags and means of outdoor temperature and relative humidity. We exclude PUE, energy reuse, and future observations. Each horizon uses a common set of complete rows, including weather history even for the power-only comparison. This costs observations but keeps the comparison paired.
+
+\subsection{Training and evaluation}
+We selected 2024 as the latest full year with at least 95\% complete hourly coverage and sufficient earlier history. Of 8,784 hours, 8,454 met the joint signal requirement. After lag and label filtering, 7,970 one-hour and 7,807 day-ahead forecasts remained. The first eligible training origin was in June 2016. Fixed fits used 30,217 and 29,597 earlier training examples, respectively. The observed errors motivated a retrospective comparison with monthly retraining on expanding history. Both schedules use newly observed history at each issue.
+
+We froze the evaluation protocol before scoring January through July 2025, the last seven complete calendar months available. We fit the fixed models anew using eligible data through late 2024. Monthly models start from that same fit and update for each subsequent target month. We compare the same calendar months in 2024 to limit seasonal imbalance. We had previously used the 2025 measurements in descriptive plots. The January fits used 38,187 one-hour and 37,404 day-ahead training examples. With expanding history, these counts reached 42,289 and 41,521 in July.
+
+For every fit, the latest training label ends at least 24 hours before the first eligible test issue. We reserve the last 20\% of training origins for validation, apply the same embargo internally, and refit the selected model on all eligible training rows. Ridge regression uses training-only standardization and penalties of 1 or 10. Histogram gradient boosting uses 7 or 15 maximum leaves, 100 iterations, learning rate 0.06, and at least 20 samples per leaf. We select by mean absolute error (MAE) separately for each horizon and feature set.
+
+\subsection{Paired uncertainty}
+For methods $A$ and $B$, we compute the mean of paired loss differences
+\begin{equation}
+ d_i=|y_i-\hat y_i^A|-|y_i-\hat y_i^B|
+\end{equation}
+over eligible target hours $i$. Negative values favor $A$. To retain short-term dependence, we adapt circular block resampling~\cite{blocks} to calendar days. We draw seven-day blocks with replacement, allowing wraparound, and truncate the final block to the calendar length. All methods share each draw. We divide the sum of sampled differences by the number of valid sampled hours, preserving gaps. We report pointwise 95\% percentile intervals from 10,000 draws (seed 42), with three- and fourteen-day sensitivity checks. The intervals condition on fitted forecasts.
+
+\section{Results}
+\subsection{A persistent change in the HVAC measurements}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/transition.pdf}
+\caption{Hourly ESIF readings in 2024. The gap spans missing or insufficiently sampled hours. The dashed line marks the first March 28 HVAC sample above 100~kW. The IT axis uses megawatts.}
+\label{fig:step}
+\end{figure}
+
+The power record contains a gap of 17~h 36~min ending at 15:39 on March 28. At 19:42 HVAC registered 4.02~kW. The next sample at 19:45 registered 123.64~kW. Outdoor cooling and pump readings rose at the same time. Over the three hours starting at 19:00, mean HVAC power rose from 35.0 to 169.7 to 204.1~kW while outdoor temperature stayed within 15.3--15.5~$^\circ$C. IT power showed no corresponding upward step (Fig.~\ref{fig:step}).
+
+To distinguish a transient spike from a persistent change, we compared March 13--26 with March 29--April 11, excluding the two days around the gap. Across 335 and 336 complete hours, respectively, median HVAC power increased from 12.1 to 202.1~kW. Median mechanical power rose from 62.4 to 233.6~kW while median IT power declined from 3.64 to 3.60~MW. NLR documented work to expand electrical and cooling capacity from 5 to 7.5~MW in 2024~\cite{outage}. Its notice does not date that work to March 28. Changes in controls, equipment, or meter coverage could each affect the record.
+
+\subsection{How quickly did retraining help?}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/adaptation.pdf}
+\caption{Day-ahead MAE by target month in 2024. Both boosting models use historical weather. The April refit had only three eligible labels from the transition hour onward.}
+\label{fig:adapt}
+\end{figure}
+
+About 76\% of 2024 targets exceeded the largest training label at each horizon. A tree ensemble predicts by summing fitted leaf values. A feature beyond the largest training split follows the same branch regardless of how far it exceeds that split. For example, in April the median one-hour forecast from boosting with weather was 109.6~kW against 237.6~kW observed. Over the full year, monthly refitting reduced MAE for this model from 91.44 to 9.74~kW at one hour and from 100.07 to 22.23~kW at 24 hours. Persistence still achieved 1.56 and 6.69~kW.
+
+The improvement took time (Fig.~\ref{fig:adapt}). The gap and history requirements excluded one-hour targets from March 27 at 22:00 through March 29 at 16:00. At 24 hours, forecasts issued before the gap covered the three target hours starting at 19:00, 20:00, and 21:00 on March 28. Those were the only eligible labels from the transition hour onward available to the April day-ahead fit. Its MAE was 136.44~kW in April and 20.10~kW in May. The experiment therefore measures adaptation after the change more fully than performance during its onset.
+
+\subsection{Does the ranking transfer to 2025?}
+\begin{table}[t]
+\caption{Mean Absolute Error (kW) for January--July}
+\label{tab:mae}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lrrrr@{}}
+\hline
+& \multicolumn{2}{c}{1 hour} & \multicolumn{2}{c}{24 hours}\\
+\cline{2-3}\cline{4-5}
+Forecast & 2024 & 2025 & 2024 & 2025\\ \hline
+Eligible hours & 4,657 & 4,711 & 4,584 & 4,657\\ \hline
+Persistence & \textbf{1.591} & 1.712 & \textbf{6.712} & 6.153\\
+Previous day & 7.078 & 6.158 & \textbf{6.712} & 6.153\\ \hline
+Fixed ridge & 1.709 & 1.621 & 8.664 & 5.966\\
+Fixed ridge + weather & 1.703 & 1.604 & 8.439 & 5.946\\
+Monthly ridge & 1.666 & 1.614 & 7.533 & 5.963\\
+Monthly ridge + weather & 1.663 & \textbf{1.597} & 7.455 & \textbf{5.942}\\ \hline
+Fixed boosting & 73.330 & 8.291 & 78.559 & 22.361\\
+Fixed boosting + weather & 73.832 & 7.489 & 80.861 & 26.095\\
+Monthly boosting & 12.890 & 3.814 & 23.510 & 9.257\\
+Monthly boosting + weather & 13.810 & 3.698 & 30.017 & 10.077\\ \hline
+\end{tabular}
+\end{table}
+
+Persistence had the lowest MAE in January--July 2024. In the corresponding 2025 months, monthly ridge with weather led at both horizons (Table~\ref{tab:mae}). Its MAE fell below persistence by 0.116~kW at one hour and 0.211~kW at 24 hours, or 6.75\% and 3.42\% of the respective persistence errors. Both paired intervals lay below zero (Fig.~\ref{fig:ci}). With three-day blocks the corresponding 95\% intervals were $[-0.168,-0.067]$ and $[-0.401,-0.040]$~kW. With fourteen-day blocks they were $[-0.201,-0.040]$ and $[-0.430,-0.046]$~kW. In 2024 the one-hour interval included zero, while the day-ahead interval favored persistence.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/intervals.pdf}
+\caption{Monthly ridge with weather minus persistence, January--July. Points show paired MAE differences and lines show 95\% seven-day block-bootstrap intervals. The panels use different scales.}
+\label{fig:ci}
+\end{figure}
+
+\begin{table}[t]
+\caption{Paired MAE Differences for Monthly Ridge With Weather, January--July 2025 (kW)}
+\label{tab:diff}
+\centering\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}llrr@{}}
+\hline
+Comparison & Horizon & Difference & 95\% interval\\ \hline
+Ridge vs. persistence & 1 h & $-0.116$ & $[-0.186,-0.053]$\\
+ & 24 h & $-0.211$ & $[-0.395,-0.042]$\\
+Monthly vs. fixed & 1 h & $-0.008$ & $[-0.014,-0.003]$\\
+ & 24 h & $-0.003$ & $[-0.012,+0.007]$\\
+With vs. without weather & 1 h & $-0.018$ & $[-0.027,-0.010]$\\
+ & 24 h & $-0.020$ & $[-0.077,+0.038]$\\ \hline
+\end{tabular}
+\end{table}
+
+How much of the 2025 advantage came from retraining or weather? Table~\ref{tab:diff} holds monthly ridge with weather as the first method and varies the comparator. Fixed ridge with weather already achieved 1.604 and 5.946~kW. Updating monthly reduced these errors by just 0.008 and 0.003~kW. Adding weather to monthly ridge reduced MAE by 0.018 and 0.020~kW. At 24 hours, both incremental intervals included zero. Much of the measured advantage was available from a linear model fitted once with power and calendar history.
+
+Boosting also benefited from monthly updates in 2025. For the weather-enabled model, the paired difference between monthly and fixed MAE was $-3.79$~kW at one hour and $-16.02$~kW at 24 hours. Adding weather to monthly boosting reduced one-hour MAE by 0.12~kW but increased day-ahead MAE by 0.82~kW. The value of weather history therefore varied with the horizon and the model.
+
+\subsection{When did ridge improve on persistence?}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/monthly.pdf}
+\caption{Monthly MAE of refitted ridge with weather minus persistence. Values below zero favor ridge. April 2024 dominates the day-ahead comparison, whereas the one-hour advantage in 2025 emerged in spring.}
+\label{fig:months}
+\end{figure}
+
+In 2024, day-ahead ridge beat persistence in four of seven months (Fig.~\ref{fig:months}). Its April MAE exceeded persistence by 5.32~kW. April alone accounted for 87\% of the net excess absolute error, measured as the sum of $d_i$ in April divided by its January--July sum.
+
+In 2025, the one-hour difference favored persistence in January, February, and March. It favored ridge in each of the next four months, reaching $-0.414$~kW in July. At 24 hours ridge had lower MAE in all seven months, but the margin ranged from 0.008~kW in March to 0.899~kW in June. These monthly comparisons are descriptive.
+
+We also compared monthly ridge with weather across years by independently resampling the two January--July periods. The 2025 minus 2024 differences in MAE were $-0.067$~kW at one hour (95\% interval $[-0.693,0.577]$) and $-1.513$~kW at 24 hours ($[-4.203,1.087]$). Both intervals include zero. The paired evidence that ridge outperformed persistence in 2025 thus supports a narrower claim than an overall decline in forecast error between years.
+
+\section{Discussion}
+\subsection{Choosing a forecast for an operating decision}
+The best 2025 ridge forecast improved on persistence by less than a quarter of a kilowatt at either horizon. For an operator reserving electrical headroom, a shortfall during a high-load hour may matter more than an equally large overestimate overnight. MAE weights those errors equally. Even the choice of symmetric loss affects the ranking. For full-year 2024 at one hour, fixed ridge with weather had lower root mean squared error than persistence (3.495 versus 3.552~kW) despite higher MAE (1.697 versus 1.558~kW).
+
+\subsection{Interpreting the sustainability implications}
+At ESIF, a separate evaluation of a hybrid thermosyphon and cooling tower system reported first-year on-site water usage effectiveness of 0.70~L/kWh, compared with an estimated 1.27~L/kWh under continued use of heat recovery and cooling towers alone~\cite{water}. That comparison required a defined cooling intervention and an estimate of water consumption under the alternative operating mode. A reduction in forecasting error provides neither quantity.
+
+The electrical boundary also complicates the interpretation of weather. Across the full record, median mechanical power was 32.2~kW in the $[-25,-20)$~$^\circ$C bin (102 hours), 35.0~kW at $[10,15)$~$^\circ$C (9,069 hours), and 65.7~kW at $[35,40)$~$^\circ$C (135 hours). These concurrent observations mix equipment conditions across years. They show higher demand at the hot end but no consistent rise toward the coldest bin. The fan and heater loads share a meter, so these data cannot isolate freeze protection. A weather association also need not improve a forecast once recent power readings are available.
+
+\subsection{Limitations}
+This study covers one HPC facility. The telemetry does not identify AI workloads or isolate individual heater and fan loads. Missing observations may disproportionately remove unusual operating periods. The March shift and seasonality also challenge the stationarity assumption behind circular resampling. Our pointwise intervals describe uncertainty within the observed periods, with no adjustment for multiple contrasts. The unverified source time zone and reporting latency also limit operational interpretation. In particular, a delayed meter feed would make the most recent hour unavailable to both persistence and the learned models.
+
+\section{Conclusion}
+Persistence gave the lowest MAE during the year of the recorded HVAC shift. In the later seven-month evaluation, ridge regression improved on persistence at both horizons, with little additional gain from monthly updates. Updating the tree model produced much larger improvements relative to its own initial fit but left it behind both simpler approaches.
+
+A next step is to measure the cost of underprediction during high-load hours. Estimating environmental benefits would additionally require a control comparison, water measurements, and time-resolved electricity supply data.
+
+\section*{Data and Code Availability}
+We filtered and aggregated Clark and Strelka's public measurements~\cite{data} under CC BY 4.0. Code, input checksums, predictions, and resampling settings are available at \url{https://github.com/NikhilMahalingam/datacenter-energy-forecasting} (experiment commit \texttt{ac24e9a}).
+
+\begin{thebibliography}{10}
+\bibitem{iea} International Energy Agency, \emph{Energy and AI}. Paris, France: IEA, 2025. [Online]. Available: \url{https://www.iea.org/reports/energy-and-ai}
+\bibitem{xiao} T. Xiao, F. Fuso Nerini, H. D. Matthews, M. Tavoni, and F. You, ``Environmental impact and net-zero pathways for sustainable artificial intelligence servers in the USA,'' \emph{Nature Sustainability}, vol. 8, pp. 1541--1553, 2025, doi: 10.1038/s41893-025-01681-y.
+\bibitem{gao} J. Gao, ``Machine learning applications for data center optimization,'' Google, 2014. [Online]. Available: \url{https://research.google/pubs/machine-learning-applications-for-data-center-optimization/}
+\bibitem{li} X. Li, X. Wang, Z. He, X. Chen, and Z. Li, ``Combining physical laws and ANN for predicting energy consumption of data center cooling systems,'' \emph{Energy and Buildings}, vol. 311, Art. no. 114170, 2024, doi: 10.1016/j.enbuild.2024.114170.
+\bibitem{prior} 00y300, ``PUE forecasting and classification---ESIF data center,'' GitHub repository. [Online]. Available: \url{https://github.com/00y300/datacenter-pue-forecasting}
+\bibitem{data} S. Clark and J. Strelka, ``NLR HPC facility power usage effectiveness (PUE) data,'' NLR Data Catalog, 2025, updated Jan. 29, 2026, doi: 10.7799/3015212.
+\bibitem{meters} National Laboratory of the Rockies, ``High-performance computing data center power usage effectiveness.'' [Online]. Available: \url{https://www.nlr.gov/computational-science/measuring-efficiency-pue}
+\bibitem{eval} H. Hewamalage, K. Ackermann, and C. Bergmeir, ``Forecast evaluation for data scientists: Common pitfalls and best practices,'' \emph{Data Mining and Knowledge Discovery}, vol. 37, pp. 788--832, 2023, doi: 10.1007/s10618-022-00894-5.
+\bibitem{blocks} D. N. Politis and J. P. Romano, ``A circular block-resampling procedure for stationary data,'' Dept. Statistics, Stanford Univ., Stanford, CA, USA, Tech. Rep., Mar. 1991. [Online]. Available: \url{https://purl.stanford.edu/xh812zd4638}
+\bibitem{outage} National Laboratory of the Rockies, ``Recent outages---Continuity of operations plan,'' Jun. 11, 2024. [Online]. Available: \url{https://www.nlr.gov/hpc/announcements/continuity-operations-plan}
+\bibitem{water} D. Sickinger, O. Van Geet, S. Belmont, T. Carter, and D. Martinez, ``Thermosyphon cooler hybrid system for water savings in an energy-efficient HPC data center: Results from 24 months and impact on water usage effectiveness,'' National Renewable Energy Laboratory, Golden, CO, USA, Tech. Rep. NREL/TP-2C00-72196, Sep. 2018, doi: 10.2172/1471661.
+\end{thebibliography}
+\end{document}
