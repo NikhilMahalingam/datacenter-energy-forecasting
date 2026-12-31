@@ -5,4 +5,12 @@ __pycache__/
 data/raw/*
 !data/raw/.gitkeep
 data/processed/
-results/
+results/*
+!results/metrics.csv
+!results/test_predictions.csv
+!results/baseline_predictions.csv
+!results/run_metadata.json
+!results/figures/
+results/figures/*
+!results/figures/*.svg
+!results/figures/temperature_bins.csv

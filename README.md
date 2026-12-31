@@ -2,6 +2,23 @@
 
 Direct 1-hour and 24-hour forecasts of mean mechanical/cooling-plant auxiliary power at the National Laboratory of the Rockies ESIF high-performance computing facility.
 
+## 2024 holdout results
+
+Persistence gave the lowest mean absolute error at both horizons. The study used one fixed model per horizon and feature set, with training and tuning confined to earlier data.
+
+| Model | 1 h MAE (kW) | 24 h MAE (kW) |
+| --- | ---: | ---: |
+| Persistence | **1.558** | **6.692** |
+| Previous day | 7.150 | 6.692 |
+| Ridge | 1.709 | 9.353 |
+| Ridge with weather | 1.697 | 9.002 |
+| Histogram gradient boosting | 90.688 | 96.293 |
+| Histogram gradient boosting with weather | 91.442 | 100.066 |
+
+The HVAC series shifted sharply in late March. Approximately 76% of evaluated targets exceeded the maximum training label at each horizon. See the [experiment notes](docs/experiment_notes.md) for interpretation, seasonality and limitations, the [data audit](docs/data_audit.md) for meter accounting, and the [metrics](results/metrics.csv) for all scores.
+
+![Monthly median observations and weather-enabled forecasts](results/figures/monthly_forecasts.svg)
+
 ## Setup
 
 Use Python 3.11 or later. Create a virtual environment with `python -m venv .venv`, activate it, and run:
@@ -13,7 +30,7 @@ python -m esif_forecasting.cli download
 python -m esif_forecasting.cli inspect
 ```
 
-The [OEDI dataset catalog](https://data.openei.org/submissions/8616) and [NLR catalog](https://data.nlr.gov/submissions/300) each list ESIF DC Power Metrics and Outside Weather Station files in Parquet and zipped CSV formats. If automatic retrieval fails, open either catalog, download one file for each series, and keep the original names under `data/raw/`. For renamed files or another directory, supply both paths explicitly:
+The [OEDI dataset catalog](https://data.openei.org/submissions/8616) and [NLR catalog](https://data.nlr.gov/submissions/300) each list ESIF DC Power Metrics and Outside Weather Station files in Parquet and zipped CSV formats. If automatic retrieval fails, open either catalog, download one file for each series, and keep the original catalog or browser filenames under `data/raw/`. For renamed files or another directory, supply both paths explicitly:
 
 ```sh
 python -m esif_forecasting.cli inspect --power path/to/power.parquet --weather path/to/weather.csv.zip
@@ -36,6 +53,8 @@ Both commands accept the same explicit `--power` and `--weather` paths as `inspe
 | `results/test_predictions.csv` | One row per horizon, fold and forecast issue time. Includes target interval start/end, observed kW and all six predictions. |
 | `results/metrics.csv` | Fold, season and pooled MAE, RMSE, R² and same-sample persistence skill. Undefined scores have empty fields. |
 | `results/run_metadata.json` | Feature names, configuration, source audit, versions, runtime, fold and tuning details, and trace intervals. |
-| `results/figures/` | Two forecast traces, skill and weather comparisons, and an outdoor temperature diagnostic with a companion bin summary. |
+| `results/figures/` | Two forecast traces, a monthly diagnostic, skill and weather comparisons, and an outdoor temperature diagnostic with a companion bin summary. |
 
-**Data access currently blocks empirical results.** The configured target is the outdoor cooling equipment meter, which includes freeze protection. Review the audit before choosing the wider three-meter target. See the [data audit](docs/data_audit.md), [experimental methods and figure captions](docs/experiment_notes.md), and [related work](docs/related_work.md).
+The target sums hourly mean `cooling_kw`, `hvac_kw` and `pump_kw`, including freeze protection. The run writes 300 dpi PNGs locally and tracks their SVG counterparts with the derived CSV and JSON files. Raw and processed telemetry stay local. The public download endpoints previously failed, so use the manual path if needed. [Related work](docs/related_work.md)
+
+Derived data and figures credit Struan Clark and Justin Strelka, *NLR HPC Facility Power Usage Effectiveness (PUE) Data*, National Laboratory of the Rockies, [DOI 10.7799/3015212](https://doi.org/10.7799/3015212), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include filtering, hourly aggregation, forecast modeling and evaluation.

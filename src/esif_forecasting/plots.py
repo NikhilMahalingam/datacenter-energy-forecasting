@@ -23,7 +23,10 @@ def save(fig, path: Path) -> None:
     fig.savefig(path, dpi=300, bbox_inches="tight")
     # Stable IDs and no creation timestamp keep reruns comparable in Git.
     with matplotlib.rc_context({"svg.hashsalt": "esif", "svg.fonttype": "none"}):
-        fig.savefig(path.with_suffix(".svg"), dpi=300, bbox_inches="tight", metadata={"Date": None})
+        svg = path.with_suffix(".svg")
+        fig.savefig(svg, dpi=300, bbox_inches="tight", metadata={"Date": None})
+        lines = svg.read_text(encoding="utf-8").splitlines()
+        svg.write_text("\n".join(line.rstrip() for line in lines) + "\n", encoding="utf-8")
     plt.close(fig)
 
 

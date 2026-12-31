@@ -1,0 +1,1770 @@
+{
+  "figure_intervals": {
+    "1": {
+      "start": "2024-01-01 00:00:00",
+      "end": "2024-01-08 00:00:00",
+      "hours": 168,
+      "fold": "2024"
+    },
+    "24": {
+      "start": "2024-01-01 00:00:00",
+      "end": "2024-01-08 00:00:00",
+      "hours": 168,
+      "fold": "2024"
+    }
+  },
+  "scheme": "last_complete_year",
+  "folds": [
+    {
+      "horizon_hours": 1,
+      "fold": "2024",
+      "test_window_start": "2024-01-01 00:00:00",
+      "test_window_end": "2025-01-01 00:00:00",
+      "grid_origins": 85922,
+      "eligible_origins": 43598,
+      "train_rows": 30217,
+      "test_rows": 7970,
+      "train_first_issue": "2016-06-13 07:00:00",
+      "train_last_issue": "2023-12-30 23:00:00",
+      "train_last_label": "2023-12-31 00:00:00",
+      "tuning": {
+        "ridge__power": {
+          "selected": 1.0,
+          "validation_trials": [
+            {
+              "parameter": 1.0,
+              "mae_kw": 1.472517748437317
+            },
+            {
+              "parameter": 10.0,
+              "mae_kw": 1.4762050037146546
+            }
+          ],
+          "inner_training_rows": 24149,
+          "inner_last_label": "2022-11-21 04:00:00",
+          "validation_rows": 6044,
+          "first_validation_issue": "2022-11-22 04:00:00",
+          "last_validation_label": "2023-12-31 00:00:00"
+        },
+        "ridge__power_weather": {
+          "selected": 1.0,
+          "validation_trials": [
+            {
+              "parameter": 1.0,
+              "mae_kw": 1.4950391647496368
+            },
+            {
+              "parameter": 10.0,
+              "mae_kw": 1.498986625885982
+            }
+          ],
+          "inner_training_rows": 24149,
+          "inner_last_label": "2022-11-21 04:00:00",
+          "validation_rows": 6044,
+          "first_validation_issue": "2022-11-22 04:00:00",
+          "last_validation_label": "2023-12-31 00:00:00"
+        },
+        "hist_gradient_boosting__power": {
+          "selected": 7,
+          "validation_trials": [
+            {
+              "parameter": 7,
+              "mae_kw": 3.545417644859068
+            },
+            {
+              "parameter": 15,
+              "mae_kw": 3.8636415708372187
+            }
+          ],
+          "inner_training_rows": 24149,
+          "inner_last_label": "2022-11-21 04:00:00",
+          "validation_rows": 6044,
+          "first_validation_issue": "2022-11-22 04:00:00",
+          "last_validation_label": "2023-12-31 00:00:00"
+        },
+        "hist_gradient_boosting__power_weather": {
+          "selected": 7,
+          "validation_trials": [
+            {
+              "parameter": 7,
+              "mae_kw": 3.7214502527872013
+            },
+            {
+              "parameter": 15,
+              "mae_kw": 3.939610043565668
+            }
+          ],
+          "inner_training_rows": 24149,
+          "inner_last_label": "2022-11-21 04:00:00",
+          "validation_rows": 6044,
+          "first_validation_issue": "2022-11-22 04:00:00",
+          "last_validation_label": "2023-12-31 00:00:00"
+        }
+      },
+      "train_max_kw": 121.53033333333332,
+      "test_above_train_max": 6084
+    },
+    {
+      "horizon_hours": 24,
+      "fold": "2024",
+      "test_window_start": "2024-01-01 00:00:00",
+      "test_window_end": "2025-01-01 00:00:00",
+      "grid_origins": 85922,
+      "eligible_origins": 42784,
+      "train_rows": 29597,
+      "test_rows": 7807,
+      "train_first_issue": "2016-06-13 07:00:00",
+      "train_last_issue": "2023-12-29 01:00:00",
+      "train_last_label": "2023-12-30 01:00:00",
+      "tuning": {
+        "ridge__power": {
+          "selected": 1.0,
+          "validation_trials": [
+            {
+              "parameter": 1.0,
+              "mae_kw": 6.40471824445017
+            },
+            {
+              "parameter": 10.0,
+              "mae_kw": 6.405647156441473
+            }
+          ],
+          "inner_training_rows": 23661,
+          "inner_last_label": "2022-11-17 16:00:00",
+          "validation_rows": 5920,
+          "first_validation_issue": "2022-11-18 18:00:00",
+          "last_validation_label": "2023-12-30 01:00:00"
+        },
+        "ridge__power_weather": {
+          "selected": 1.0,
+          "validation_trials": [
+            {
+              "parameter": 1.0,
+              "mae_kw": 6.5117829801120495
+            },
+            {
+              "parameter": 10.0,
+              "mae_kw": 6.512602732097919
+            }
+          ],
+          "inner_training_rows": 23661,
+          "inner_last_label": "2022-11-17 16:00:00",
+          "validation_rows": 5920,
+          "first_validation_issue": "2022-11-18 18:00:00",
+          "last_validation_label": "2023-12-30 01:00:00"
+        },
+        "hist_gradient_boosting__power": {
+          "selected": 7,
+          "validation_trials": [
+            {
+              "parameter": 7,
+              "mae_kw": 10.55343589787521
+            },
+            {
+              "parameter": 15,
+              "mae_kw": 11.398409549264278
+            }
+          ],
+          "inner_training_rows": 23661,
+          "inner_last_label": "2022-11-17 16:00:00",
+          "validation_rows": 5920,
+          "first_validation_issue": "2022-11-18 18:00:00",
+          "last_validation_label": "2023-12-30 01:00:00"
+        },
+        "hist_gradient_boosting__power_weather": {
+          "selected": 7,
+          "validation_trials": [
+            {
+              "parameter": 7,
+              "mae_kw": 9.789663462304675
+            },
+            {
+              "parameter": 15,
+              "mae_kw": 11.962860317183013
+            }
+          ],
+          "inner_training_rows": 23661,
+          "inner_last_label": "2022-11-17 16:00:00",
+          "validation_rows": 5920,
+          "first_validation_issue": "2022-11-18 18:00:00",
+          "last_validation_label": "2023-12-30 01:00:00"
+        }
+      },
+      "train_max_kw": 120.41416666666666,
+      "test_above_train_max": 5961
+    }
+  ],
+  "feature_columns": {
+    "power": [
+      "target_kw_lag0",
+      "target_kw_lag1",
+      "target_kw_lag2",
+      "target_kw_lag3",
+      "target_kw_lag6",
+      "target_kw_lag24",
+      "target_kw_mean6",
+      "target_kw_mean24",
+      "it_power_kw_lag0",
+      "it_power_kw_lag1",
+      "it_power_kw_lag2",
+      "it_power_kw_lag3",
+      "it_power_kw_lag6",
+      "it_power_kw_lag24",
+      "it_power_kw_mean6",
+      "it_power_kw_mean24",
+      "hour_sin",
+      "hour_cos",
+      "weekday_sin",
+      "weekday_cos"
+    ],
+    "power_weather": [
+      "target_kw_lag0",
+      "target_kw_lag1",
+      "target_kw_lag2",
+      "target_kw_lag3",
+      "target_kw_lag6",
+      "target_kw_lag24",
+      "target_kw_mean6",
+      "target_kw_mean24",
+      "it_power_kw_lag0",
+      "it_power_kw_lag1",
+      "it_power_kw_lag2",
+      "it_power_kw_lag3",
+      "it_power_kw_lag6",
+      "it_power_kw_lag24",
+      "it_power_kw_mean6",
+      "it_power_kw_mean24",
+      "hour_sin",
+      "hour_cos",
+      "weekday_sin",
+      "weekday_cos",
+      "temperature_c_lag0",
+      "temperature_c_lag1",
+      "temperature_c_lag2",
+      "temperature_c_lag3",
+      "temperature_c_lag6",
+      "temperature_c_lag24",
+      "temperature_c_mean6",
+      "temperature_c_mean24",
+      "outside_air_humidity_lag0",
+      "outside_air_humidity_lag1",
+      "outside_air_humidity_lag2",
+      "outside_air_humidity_lag3",
+      "outside_air_humidity_lag6",
+      "outside_air_humidity_lag24",
+      "outside_air_humidity_mean6",
+      "outside_air_humidity_mean24"
+    ]
+  },
+  "config": {
+    "data_dir": "data/raw",
+    "processed_dir": "data/processed",
+    "results_dir": "results",
+    "target": "mechanical",
+    "minimum_hour_fraction": 0.75,
+    "horizon_hours": [
+      1,
+      24
+    ],
+    "initial_months": 4,
+    "year_completeness": 0.95,
+    "gap_hours": 24,
+    "seed": 42,
+    "ridge_alpha": [
+      1.0,
+      10.0
+    ],
+    "boosting_leaves": [
+      7,
+      15
+    ]
+  },
+  "source": "https://data.openei.org/submissions/8616",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "audit": {
+    "power": {
+      "filename": "esif.influx.buildingData.PUE.combined.parquet",
+      "bytes": 109685321,
+      "sha256": "19cd12405dde9144b1a360e8c8418666c399a3d0d15a7f846880d71ab22f9dd4",
+      "rows": 4569543,
+      "dtypes": {
+        "tags": "object",
+        "ts": "datetime64[us]",
+        "cooling_kw": "float64",
+        "energy_reuse": "float64",
+        "ere": "float64",
+        "hvac_kw": "float64",
+        "it_power_kw": "float64",
+        "plug_and_light_kw": "float64",
+        "pue": "float64",
+        "pump_kw": "float64",
+        "day": "int64"
+      },
+      "start": "2015-11-10 03:00:01",
+      "end": "2025-08-29 04:35:08.461000",
+      "timezone": "None",
+      "coverage_years": 9.801686676458285,
+      "monotonic_input": true,
+      "exact_duplicate_rows": 0,
+      "duplicate_timestamp_rows": 0,
+      "conflicting_timestamps": 0,
+      "missing": {
+        "tags": 4569543,
+        "ts": 0,
+        "cooling_kw": 136502,
+        "energy_reuse": 3562726,
+        "ere": 12,
+        "hvac_kw": 136510,
+        "it_power_kw": 136488,
+        "plug_and_light_kw": 136486,
+        "pue": 799,
+        "pump_kw": 136487,
+        "day": 0
+      },
+      "infinite": {
+        "cooling_kw": 0,
+        "energy_reuse": 0,
+        "ere": 0,
+        "hvac_kw": 0,
+        "it_power_kw": 0,
+        "plug_and_light_kw": 0,
+        "pue": 0,
+        "pump_kw": 0,
+        "day": 0
+      },
+      "negative": {
+        "cooling_kw": 113,
+        "energy_reuse": 322078,
+        "ere": 1365,
+        "hvac_kw": 428,
+        "it_power_kw": 0,
+        "plug_and_light_kw": 0,
+        "pue": 4,
+        "pump_kw": 475,
+        "day": 0
+      },
+      "outside_bounds": {},
+      "top_intervals": {
+        "0 days 00:01:00": 1351518,
+        "0 days 00:01:01": 656940,
+        "0 days 00:00:59": 651365,
+        "0 days 00:00:58": 165638,
+        "0 days 00:01:02": 155436,
+        "0 days 00:00:57": 63297,
+        "0 days 00:01:03": 63015,
+        "0 days 00:01:04": 34552,
+        "0 days 00:00:56": 32200,
+        "0 days 00:01:05": 23079
+      },
+      "longest_interval": "12 days 21:11:12",
+      "absent_catalog_fields": []
+    },
+    "pue_accounting": {
+      "rows": 4432570,
+      "absolute_pue_residual": {
+        "including_pump": {
+          "mean": 0.0001931880291270116,
+          "median": 0.00017636235541729217,
+          "p95": 0.00046768700023138706
+        },
+        "excluding_pump": {
+          "mean": 0.01465230308817007,
+          "median": 0.011227952050859469,
+          "p95": 0.028955966924080343
+        }
+      }
+    },
+    "weather": {
+      "filename": "esif.influx.buildingData.outside.combined.parquet",
+      "bytes": 58865468,
+      "sha256": "97b424993fa77a15117fb2c4659a2c327fc83280f943fab47d9036260289a6a0",
+      "rows": 4034917,
+      "dtypes": {
+        "tags": "object",
+        "ts": "datetime64[us]",
+        "outdoor_air_humidity": "float64",
+        "outdoor_air_temp": "float64",
+        "unit": "str",
+        "day": "int64"
+      },
+      "start": "1970-01-01 00:00:00",
+      "end": "2025-08-29 18:51:19.790000",
+      "timezone": "None",
+      "coverage_years": 55.65991963235481,
+      "monotonic_input": true,
+      "exact_duplicate_rows": 0,
+      "duplicate_timestamp_rows": 0,
+      "conflicting_timestamps": 0,
+      "missing": {
+        "tags": 4034917,
+        "ts": 0,
+        "outside_air_humidity": 981,
+        "outside_air_temp": 1077,
+        "unit": 3306781,
+        "day": 0
+      },
+      "infinite": {
+        "outside_air_humidity": 0,
+        "outside_air_temp": 0,
+        "day": 0
+      },
+      "negative": {
+        "outside_air_humidity": 0,
+        "outside_air_temp": 11768,
+        "day": 0
+      },
+      "outside_bounds": {
+        "outside_air_temp": 0,
+        "outside_air_humidity": 0
+      },
+      "top_intervals": {
+        "0 days 00:01:00": 1224317,
+        "0 days 00:01:01": 407741,
+        "0 days 00:00:59": 393951,
+        "0 days 00:02:00": 212008,
+        "0 days 00:01:00.007000": 141087,
+        "0 days 00:00:58": 139352,
+        "0 days 00:01:02": 136769,
+        "0 days 00:01:00.006000": 117465,
+        "0 days 00:01:03": 66774,
+        "0 days 00:00:57": 66726
+      },
+      "longest_interval": "16964 days 06:00:18"
+    },
+    "exact_raw_timestamp_matches": 963923,
+    "hourly": {
+      "target": "mechanical",
+      "minimum_hour_fraction": 0.75,
+      "grid_hours": 85922,
+      "missing": {
+        "it_power_kw": 13630,
+        "cooling_kw": 13631,
+        "hvac_kw": 13636,
+        "pump_kw": 13636,
+        "outside_air_humidity": 24618,
+        "target_kw": 13636,
+        "temperature_c": 24621
+      },
+      "first_period_start": "2015-11-10 03:00:00",
+      "last_period_end": "2025-08-29 05:00:00",
+      "longest_incomplete_stretch_hours": 5205,
+      "monthly": {
+        "2015-11-01": {
+          "it_power_kw": 0,
+          "cooling_kw": 0,
+          "hvac_kw": 0,
+          "pump_kw": 0,
+          "outside_air_humidity": 0,
+          "target_kw": 0,
+          "temperature_c": 0,
+          "grid_hours": 501,
+          "complete": 0
+        },
+        "2015-12-01": {
+          "it_power_kw": 0,
+          "cooling_kw": 0,
+          "hvac_kw": 0,
+          "pump_kw": 0,
+          "outside_air_humidity": 0,
+          "target_kw": 0,
+          "temperature_c": 0,
+          "grid_hours": 744,
+          "complete": 0
+        },
+        "2016-01-01": {
+          "it_power_kw": 0,
+          "cooling_kw": 0,
+          "hvac_kw": 0,
+          "pump_kw": 0,
+          "outside_air_humidity": 0,
+          "target_kw": 0,
+          "temperature_c": 0,
+          "grid_hours": 744,
+          "complete": 0
+        },
+        "2016-02-01": {
+          "it_power_kw": 0,
+          "cooling_kw": 0,
+          "hvac_kw": 0,
+          "pump_kw": 0,
+          "outside_air_humidity": 0,
+          "target_kw": 0,
+          "temperature_c": 0,
+          "grid_hours": 696,
+          "complete": 0
+        },
+        "2016-03-01": {
+          "it_power_kw": 0,
+          "cooling_kw": 0,
+          "hvac_kw": 0,
+          "pump_kw": 0,
+          "outside_air_humidity": 0,
+          "target_kw": 0,
+          "temperature_c": 0,
+          "grid_hours": 744,
+          "complete": 0
+        },
+        "2016-04-01": {
+          "it_power_kw": 0,
+          "cooling_kw": 0,
+          "hvac_kw": 0,
+          "pump_kw": 0,
+          "outside_air_humidity": 0,
+          "target_kw": 0,
+          "temperature_c": 0,
+          "grid_hours": 720,
+          "complete": 0
+        },
+        "2016-05-01": {
+          "it_power_kw": 0,
+          "cooling_kw": 0,
+          "hvac_kw": 0,
+          "pump_kw": 0,
+          "outside_air_humidity": 0,
+          "target_kw": 0,
+          "temperature_c": 0,
+          "grid_hours": 744,
+          "complete": 0
+        },
+        "2016-06-01": {
+          "it_power_kw": 450,
+          "cooling_kw": 450,
+          "hvac_kw": 450,
+          "pump_kw": 450,
+          "outside_air_humidity": 450,
+          "target_kw": 450,
+          "temperature_c": 450,
+          "grid_hours": 720,
+          "complete": 450
+        },
+        "2016-07-01": {
+          "it_power_kw": 684,
+          "cooling_kw": 684,
+          "hvac_kw": 684,
+          "pump_kw": 684,
+          "outside_air_humidity": 684,
+          "target_kw": 684,
+          "temperature_c": 684,
+          "grid_hours": 744,
+          "complete": 684
+        },
+        "2016-08-01": {
+          "it_power_kw": 670,
+          "cooling_kw": 670,
+          "hvac_kw": 670,
+          "pump_kw": 670,
+          "outside_air_humidity": 670,
+          "target_kw": 670,
+          "temperature_c": 670,
+          "grid_hours": 744,
+          "complete": 670
+        },
+        "2016-09-01": {
+          "it_power_kw": 715,
+          "cooling_kw": 715,
+          "hvac_kw": 715,
+          "pump_kw": 715,
+          "outside_air_humidity": 715,
+          "target_kw": 715,
+          "temperature_c": 715,
+          "grid_hours": 720,
+          "complete": 715
+        },
+        "2016-10-01": {
+          "it_power_kw": 742,
+          "cooling_kw": 742,
+          "hvac_kw": 742,
+          "pump_kw": 742,
+          "outside_air_humidity": 742,
+          "target_kw": 742,
+          "temperature_c": 742,
+          "grid_hours": 744,
+          "complete": 742
+        },
+        "2016-11-01": {
+          "it_power_kw": 700,
+          "cooling_kw": 700,
+          "hvac_kw": 700,
+          "pump_kw": 700,
+          "outside_air_humidity": 700,
+          "target_kw": 700,
+          "temperature_c": 700,
+          "grid_hours": 720,
+          "complete": 700
+        },
+        "2016-12-01": {
+          "it_power_kw": 743,
+          "cooling_kw": 743,
+          "hvac_kw": 743,
+          "pump_kw": 743,
+          "outside_air_humidity": 743,
+          "target_kw": 743,
+          "temperature_c": 738,
+          "grid_hours": 744,
+          "complete": 738
+        },
+        "2017-01-01": {
+          "it_power_kw": 629,
+          "cooling_kw": 629,
+          "hvac_kw": 629,
+          "pump_kw": 629,
+          "outside_air_humidity": 629,
+          "target_kw": 629,
+          "temperature_c": 629,
+          "grid_hours": 744,
+          "complete": 629
+        },
+        "2017-02-01": {
+          "it_power_kw": 455,
+          "cooling_kw": 455,
+          "hvac_kw": 454,
+          "pump_kw": 454,
+          "outside_air_humidity": 454,
+          "target_kw": 454,
+          "temperature_c": 454,
+          "grid_hours": 672,
+          "complete": 454
+        },
+        "2017-03-01": {
+          "it_power_kw": 75,
+          "cooling_kw": 75,
+          "hvac_kw": 75,
+          "pump_kw": 75,
+          "outside_air_humidity": 75,
+          "target_kw": 75,
+          "temperature_c": 75,
+          "grid_hours": 744,
+          "complete": 75
+        },
+        "2017-04-01": {
+          "it_power_kw": 463,
+          "cooling_kw": 463,
+          "hvac_kw": 459,
+          "pump_kw": 459,
+          "outside_air_humidity": 459,
+          "target_kw": 459,
+          "temperature_c": 459,
+          "grid_hours": 720,
+          "complete": 459
+        },
+        "2017-05-01": {
+          "it_power_kw": 724,
+          "cooling_kw": 724,
+          "hvac_kw": 724,
+          "pump_kw": 724,
+          "outside_air_humidity": 724,
+          "target_kw": 724,
+          "temperature_c": 724,
+          "grid_hours": 744,
+          "complete": 724
+        },
+        "2017-06-01": {
+          "it_power_kw": 672,
+          "cooling_kw": 672,
+          "hvac_kw": 672,
+          "pump_kw": 672,
+          "outside_air_humidity": 672,
+          "target_kw": 672,
+          "temperature_c": 672,
+          "grid_hours": 720,
+          "complete": 672
+        },
+        "2017-07-01": {
+          "it_power_kw": 739,
+          "cooling_kw": 739,
+          "hvac_kw": 739,
+          "pump_kw": 739,
+          "outside_air_humidity": 739,
+          "target_kw": 739,
+          "temperature_c": 739,
+          "grid_hours": 744,
+          "complete": 739
+        },
+        "2017-08-01": {
+          "it_power_kw": 734,
+          "cooling_kw": 733,
+          "hvac_kw": 733,
+          "pump_kw": 733,
+          "outside_air_humidity": 733,
+          "target_kw": 733,
+          "temperature_c": 733,
+          "grid_hours": 744,
+          "complete": 733
+        },
+        "2017-09-01": {
+          "it_power_kw": 712,
+          "cooling_kw": 712,
+          "hvac_kw": 712,
+          "pump_kw": 712,
+          "outside_air_humidity": 712,
+          "target_kw": 712,
+          "temperature_c": 712,
+          "grid_hours": 720,
+          "complete": 712
+        },
+        "2017-10-01": {
+          "it_power_kw": 720,
+          "cooling_kw": 720,
+          "hvac_kw": 720,
+          "pump_kw": 720,
+          "outside_air_humidity": 720,
+          "target_kw": 720,
+          "temperature_c": 720,
+          "grid_hours": 744,
+          "complete": 720
+        },
+        "2017-11-01": {
+          "it_power_kw": 719,
+          "cooling_kw": 719,
+          "hvac_kw": 719,
+          "pump_kw": 719,
+          "outside_air_humidity": 719,
+          "target_kw": 719,
+          "temperature_c": 719,
+          "grid_hours": 720,
+          "complete": 719
+        },
+        "2017-12-01": {
+          "it_power_kw": 711,
+          "cooling_kw": 711,
+          "hvac_kw": 711,
+          "pump_kw": 711,
+          "outside_air_humidity": 711,
+          "target_kw": 711,
+          "temperature_c": 711,
+          "grid_hours": 744,
+          "complete": 711
+        },
+        "2018-01-01": {
+          "it_power_kw": 532,
+          "cooling_kw": 532,
+          "hvac_kw": 532,
+          "pump_kw": 532,
+          "outside_air_humidity": 532,
+          "target_kw": 532,
+          "temperature_c": 532,
+          "grid_hours": 744,
+          "complete": 532
+        },
+        "2018-02-01": {
+          "it_power_kw": 491,
+          "cooling_kw": 491,
+          "hvac_kw": 491,
+          "pump_kw": 491,
+          "outside_air_humidity": 491,
+          "target_kw": 491,
+          "temperature_c": 491,
+          "grid_hours": 672,
+          "complete": 491
+        },
+        "2018-03-01": {
+          "it_power_kw": 0,
+          "cooling_kw": 0,
+          "hvac_kw": 0,
+          "pump_kw": 0,
+          "outside_air_humidity": 0,
+          "target_kw": 0,
+          "temperature_c": 0,
+          "grid_hours": 744,
+          "complete": 0
+        },
+        "2018-04-01": {
+          "it_power_kw": 0,
+          "cooling_kw": 0,
+          "hvac_kw": 0,
+          "pump_kw": 0,
+          "outside_air_humidity": 458,
+          "target_kw": 0,
+          "temperature_c": 458,
+          "grid_hours": 720,
+          "complete": 0
+        },
+        "2018-05-01": {
+          "it_power_kw": 0,
+          "cooling_kw": 0,
+          "hvac_kw": 0,
+          "pump_kw": 0,
+          "outside_air_humidity": 729,
+          "target_kw": 0,
+          "temperature_c": 729,
+          "grid_hours": 744,
+          "complete": 0
+        },
+        "2018-06-01": {
+          "it_power_kw": 196,
+          "cooling_kw": 196,
+          "hvac_kw": 196,
+          "pump_kw": 196,
+          "outside_air_humidity": 674,
+          "target_kw": 196,
+          "temperature_c": 674,
+          "grid_hours": 720,
+          "complete": 196
+        },
+        "2018-07-01": {
+          "it_power_kw": 499,
+          "cooling_kw": 499,
+          "hvac_kw": 499,
+          "pump_kw": 499,
+          "outside_air_humidity": 743,
+          "target_kw": 499,
+          "temperature_c": 743,
+          "grid_hours": 744,
+          "complete": 499
+        },
+        "2018-08-01": {
+          "it_power_kw": 131,
+          "cooling_kw": 131,
+          "hvac_kw": 131,
+          "pump_kw": 131,
+          "outside_air_humidity": 720,
+          "target_kw": 131,
+          "temperature_c": 720,
+          "grid_hours": 744,
+          "complete": 131
+        },
+        "2018-09-01": {
+          "it_power_kw": 506,
+          "cooling_kw": 506,
+          "hvac_kw": 506,
+          "pump_kw": 506,
+          "outside_air_humidity": 647,
+          "target_kw": 506,
+          "temperature_c": 647,
+          "grid_hours": 720,
+          "complete": 453
+        },
+        "2018-10-01": {
+          "it_power_kw": 732,
+          "cooling_kw": 732,
+          "hvac_kw": 732,
+          "pump_kw": 732,
+          "outside_air_humidity": 672,
+          "target_kw": 732,
+          "temperature_c": 672,
+          "grid_hours": 744,
+          "complete": 671
+        },
+        "2018-11-01": {
+          "it_power_kw": 720,
+          "cooling_kw": 720,
+          "hvac_kw": 720,
+          "pump_kw": 720,
+          "outside_air_humidity": 672,
+          "target_kw": 720,
+          "temperature_c": 672,
+          "grid_hours": 720,
+          "complete": 672
+        },
+        "2018-12-01": {
+          "it_power_kw": 735,
+          "cooling_kw": 735,
+          "hvac_kw": 735,
+          "pump_kw": 735,
+          "outside_air_humidity": 227,
+          "target_kw": 735,
+          "temperature_c": 227,
+          "grid_hours": 744,
+          "complete": 227
+        },
+        "2019-01-01": {
+          "it_power_kw": 705,
+          "cooling_kw": 705,
+          "hvac_kw": 705,
+          "pump_kw": 705,
+          "outside_air_humidity": 5,
+          "target_kw": 705,
+          "temperature_c": 5,
+          "grid_hours": 744,
+          "complete": 5
+        },
+        "2019-02-01": {
+          "it_power_kw": 613,
+          "cooling_kw": 613,
+          "hvac_kw": 613,
+          "pump_kw": 613,
+          "outside_air_humidity": 0,
+          "target_kw": 613,
+          "temperature_c": 0,
+          "grid_hours": 672,
+          "complete": 0
+        },
+        "2019-03-01": {
+          "it_power_kw": 733,
+          "cooling_kw": 733,
+          "hvac_kw": 733,
+          "pump_kw": 733,
+          "outside_air_humidity": 0,
+          "target_kw": 733,
+          "temperature_c": 0,
+          "grid_hours": 744,
+          "complete": 0
+        },
+        "2019-04-01": {
+          "it_power_kw": 720,
+          "cooling_kw": 720,
+          "hvac_kw": 720,
+          "pump_kw": 720,
+          "outside_air_humidity": 0,
+          "target_kw": 720,
+          "temperature_c": 0,
+          "grid_hours": 720,
+          "complete": 0
+        },
+        "2019-05-01": {
+          "it_power_kw": 737,
+          "cooling_kw": 737,
+          "hvac_kw": 737,
+          "pump_kw": 737,
+          "outside_air_humidity": 0,
+          "target_kw": 737,
+          "temperature_c": 0,
+          "grid_hours": 744,
+          "complete": 0
+        },
+        "2019-06-01": {
+          "it_power_kw": 701,
+          "cooling_kw": 701,
+          "hvac_kw": 701,
+          "pump_kw": 701,
+          "outside_air_humidity": 0,
+          "target_kw": 701,
+          "temperature_c": 0,
+          "grid_hours": 720,
+          "complete": 0
+        },
+        "2019-07-01": {
+          "it_power_kw": 740,
+          "cooling_kw": 740,
+          "hvac_kw": 740,
+          "pump_kw": 740,
+          "outside_air_humidity": 0,
+          "target_kw": 740,
+          "temperature_c": 0,
+          "grid_hours": 744,
+          "complete": 0
+        },
+        "2019-08-01": {
+          "it_power_kw": 744,
+          "cooling_kw": 744,
+          "hvac_kw": 744,
+          "pump_kw": 744,
+          "outside_air_humidity": 24,
+          "target_kw": 744,
+          "temperature_c": 24,
+          "grid_hours": 744,
+          "complete": 24
+        },
+        "2019-09-01": {
+          "it_power_kw": 716,
+          "cooling_kw": 716,
+          "hvac_kw": 716,
+          "pump_kw": 716,
+          "outside_air_humidity": 382,
+          "target_kw": 716,
+          "temperature_c": 382,
+          "grid_hours": 720,
+          "complete": 382
+        },
+        "2019-10-01": {
+          "it_power_kw": 735,
+          "cooling_kw": 735,
+          "hvac_kw": 735,
+          "pump_kw": 735,
+          "outside_air_humidity": 695,
+          "target_kw": 735,
+          "temperature_c": 695,
+          "grid_hours": 744,
+          "complete": 688
+        },
+        "2019-11-01": {
+          "it_power_kw": 696,
+          "cooling_kw": 696,
+          "hvac_kw": 696,
+          "pump_kw": 696,
+          "outside_air_humidity": 510,
+          "target_kw": 696,
+          "temperature_c": 510,
+          "grid_hours": 720,
+          "complete": 501
+        },
+        "2019-12-01": {
+          "it_power_kw": 744,
+          "cooling_kw": 744,
+          "hvac_kw": 744,
+          "pump_kw": 744,
+          "outside_air_humidity": 0,
+          "target_kw": 744,
+          "temperature_c": 0,
+          "grid_hours": 744,
+          "complete": 0
+        },
+        "2020-01-01": {
+          "it_power_kw": 737,
+          "cooling_kw": 737,
+          "hvac_kw": 737,
+          "pump_kw": 737,
+          "outside_air_humidity": 0,
+          "target_kw": 737,
+          "temperature_c": 0,
+          "grid_hours": 744,
+          "complete": 0
+        },
+        "2020-02-01": {
+          "it_power_kw": 696,
+          "cooling_kw": 696,
+          "hvac_kw": 696,
+          "pump_kw": 696,
+          "outside_air_humidity": 344,
+          "target_kw": 696,
+          "temperature_c": 344,
+          "grid_hours": 696,
+          "complete": 344
+        },
+        "2020-03-01": {
+          "it_power_kw": 743,
+          "cooling_kw": 743,
+          "hvac_kw": 743,
+          "pump_kw": 743,
+          "outside_air_humidity": 724,
+          "target_kw": 743,
+          "temperature_c": 724,
+          "grid_hours": 744,
+          "complete": 723
+        },
+        "2020-04-01": {
+          "it_power_kw": 716,
+          "cooling_kw": 716,
+          "hvac_kw": 716,
+          "pump_kw": 716,
+          "outside_air_humidity": 680,
+          "target_kw": 716,
+          "temperature_c": 680,
+          "grid_hours": 720,
+          "complete": 677
+        },
+        "2020-05-01": {
+          "it_power_kw": 741,
+          "cooling_kw": 741,
+          "hvac_kw": 741,
+          "pump_kw": 741,
+          "outside_air_humidity": 703,
+          "target_kw": 741,
+          "temperature_c": 703,
+          "grid_hours": 744,
+          "complete": 700
+        },
+        "2020-06-01": {
+          "it_power_kw": 716,
+          "cooling_kw": 716,
+          "hvac_kw": 716,
+          "pump_kw": 716,
+          "outside_air_humidity": 708,
+          "target_kw": 716,
+          "temperature_c": 708,
+          "grid_hours": 720,
+          "complete": 704
+        },
+        "2020-07-01": {
+          "it_power_kw": 741,
+          "cooling_kw": 741,
+          "hvac_kw": 741,
+          "pump_kw": 741,
+          "outside_air_humidity": 719,
+          "target_kw": 741,
+          "temperature_c": 719,
+          "grid_hours": 744,
+          "complete": 719
+        },
+        "2020-08-01": {
+          "it_power_kw": 722,
+          "cooling_kw": 722,
+          "hvac_kw": 722,
+          "pump_kw": 722,
+          "outside_air_humidity": 344,
+          "target_kw": 722,
+          "temperature_c": 344,
+          "grid_hours": 744,
+          "complete": 328
+        },
+        "2020-09-01": {
+          "it_power_kw": 719,
+          "cooling_kw": 719,
+          "hvac_kw": 719,
+          "pump_kw": 719,
+          "outside_air_humidity": 126,
+          "target_kw": 719,
+          "temperature_c": 126,
+          "grid_hours": 720,
+          "complete": 126
+        },
+        "2020-10-01": {
+          "it_power_kw": 744,
+          "cooling_kw": 744,
+          "hvac_kw": 744,
+          "pump_kw": 744,
+          "outside_air_humidity": 685,
+          "target_kw": 744,
+          "temperature_c": 685,
+          "grid_hours": 744,
+          "complete": 685
+        },
+        "2020-11-01": {
+          "it_power_kw": 654,
+          "cooling_kw": 654,
+          "hvac_kw": 654,
+          "pump_kw": 654,
+          "outside_air_humidity": 563,
+          "target_kw": 654,
+          "temperature_c": 563,
+          "grid_hours": 720,
+          "complete": 563
+        },
+        "2020-12-01": {
+          "it_power_kw": 742,
+          "cooling_kw": 742,
+          "hvac_kw": 742,
+          "pump_kw": 742,
+          "outside_air_humidity": 727,
+          "target_kw": 742,
+          "temperature_c": 727,
+          "grid_hours": 744,
+          "complete": 725
+        },
+        "2021-01-01": {
+          "it_power_kw": 701,
+          "cooling_kw": 701,
+          "hvac_kw": 701,
+          "pump_kw": 701,
+          "outside_air_humidity": 719,
+          "target_kw": 701,
+          "temperature_c": 719,
+          "grid_hours": 744,
+          "complete": 682
+        },
+        "2021-02-01": {
+          "it_power_kw": 672,
+          "cooling_kw": 672,
+          "hvac_kw": 672,
+          "pump_kw": 672,
+          "outside_air_humidity": 590,
+          "target_kw": 672,
+          "temperature_c": 590,
+          "grid_hours": 672,
+          "complete": 590
+        },
+        "2021-03-01": {
+          "it_power_kw": 741,
+          "cooling_kw": 741,
+          "hvac_kw": 741,
+          "pump_kw": 741,
+          "outside_air_humidity": 625,
+          "target_kw": 741,
+          "temperature_c": 625,
+          "grid_hours": 744,
+          "complete": 625
+        },
+        "2021-04-01": {
+          "it_power_kw": 720,
+          "cooling_kw": 720,
+          "hvac_kw": 720,
+          "pump_kw": 720,
+          "outside_air_humidity": 684,
+          "target_kw": 720,
+          "temperature_c": 684,
+          "grid_hours": 720,
+          "complete": 684
+        },
+        "2021-05-01": {
+          "it_power_kw": 740,
+          "cooling_kw": 740,
+          "hvac_kw": 740,
+          "pump_kw": 740,
+          "outside_air_humidity": 697,
+          "target_kw": 740,
+          "temperature_c": 697,
+          "grid_hours": 744,
+          "complete": 697
+        },
+        "2021-06-01": {
+          "it_power_kw": 698,
+          "cooling_kw": 698,
+          "hvac_kw": 698,
+          "pump_kw": 698,
+          "outside_air_humidity": 675,
+          "target_kw": 698,
+          "temperature_c": 675,
+          "grid_hours": 720,
+          "complete": 655
+        },
+        "2021-07-01": {
+          "it_power_kw": 744,
+          "cooling_kw": 744,
+          "hvac_kw": 744,
+          "pump_kw": 744,
+          "outside_air_humidity": 291,
+          "target_kw": 744,
+          "temperature_c": 291,
+          "grid_hours": 744,
+          "complete": 291
+        },
+        "2021-08-01": {
+          "it_power_kw": 690,
+          "cooling_kw": 690,
+          "hvac_kw": 690,
+          "pump_kw": 690,
+          "outside_air_humidity": 631,
+          "target_kw": 690,
+          "temperature_c": 631,
+          "grid_hours": 744,
+          "complete": 629
+        },
+        "2021-09-01": {
+          "it_power_kw": 698,
+          "cooling_kw": 698,
+          "hvac_kw": 698,
+          "pump_kw": 698,
+          "outside_air_humidity": 444,
+          "target_kw": 698,
+          "temperature_c": 444,
+          "grid_hours": 720,
+          "complete": 444
+        },
+        "2021-10-01": {
+          "it_power_kw": 744,
+          "cooling_kw": 744,
+          "hvac_kw": 744,
+          "pump_kw": 744,
+          "outside_air_humidity": 0,
+          "target_kw": 744,
+          "temperature_c": 0,
+          "grid_hours": 744,
+          "complete": 0
+        },
+        "2021-11-01": {
+          "it_power_kw": 699,
+          "cooling_kw": 699,
+          "hvac_kw": 699,
+          "pump_kw": 699,
+          "outside_air_humidity": 34,
+          "target_kw": 699,
+          "temperature_c": 34,
+          "grid_hours": 720,
+          "complete": 34
+        },
+        "2021-12-01": {
+          "it_power_kw": 739,
+          "cooling_kw": 739,
+          "hvac_kw": 739,
+          "pump_kw": 739,
+          "outside_air_humidity": 320,
+          "target_kw": 739,
+          "temperature_c": 320,
+          "grid_hours": 744,
+          "complete": 320
+        },
+        "2022-01-01": {
+          "it_power_kw": 743,
+          "cooling_kw": 743,
+          "hvac_kw": 743,
+          "pump_kw": 743,
+          "outside_air_humidity": 686,
+          "target_kw": 743,
+          "temperature_c": 686,
+          "grid_hours": 744,
+          "complete": 686
+        },
+        "2022-02-01": {
+          "it_power_kw": 671,
+          "cooling_kw": 671,
+          "hvac_kw": 671,
+          "pump_kw": 671,
+          "outside_air_humidity": 640,
+          "target_kw": 671,
+          "temperature_c": 640,
+          "grid_hours": 672,
+          "complete": 640
+        },
+        "2022-03-01": {
+          "it_power_kw": 670,
+          "cooling_kw": 670,
+          "hvac_kw": 670,
+          "pump_kw": 670,
+          "outside_air_humidity": 600,
+          "target_kw": 670,
+          "temperature_c": 600,
+          "grid_hours": 744,
+          "complete": 540
+        },
+        "2022-04-01": {
+          "it_power_kw": 627,
+          "cooling_kw": 627,
+          "hvac_kw": 627,
+          "pump_kw": 627,
+          "outside_air_humidity": 553,
+          "target_kw": 627,
+          "temperature_c": 553,
+          "grid_hours": 720,
+          "complete": 466
+        },
+        "2022-05-01": {
+          "it_power_kw": 650,
+          "cooling_kw": 650,
+          "hvac_kw": 650,
+          "pump_kw": 650,
+          "outside_air_humidity": 618,
+          "target_kw": 650,
+          "temperature_c": 618,
+          "grid_hours": 744,
+          "complete": 618
+        },
+        "2022-06-01": {
+          "it_power_kw": 663,
+          "cooling_kw": 663,
+          "hvac_kw": 663,
+          "pump_kw": 663,
+          "outside_air_humidity": 557,
+          "target_kw": 663,
+          "temperature_c": 557,
+          "grid_hours": 720,
+          "complete": 557
+        },
+        "2022-07-01": {
+          "it_power_kw": 360,
+          "cooling_kw": 360,
+          "hvac_kw": 360,
+          "pump_kw": 360,
+          "outside_air_humidity": 577,
+          "target_kw": 360,
+          "temperature_c": 577,
+          "grid_hours": 744,
+          "complete": 348
+        },
+        "2022-08-01": {
+          "it_power_kw": 612,
+          "cooling_kw": 612,
+          "hvac_kw": 612,
+          "pump_kw": 612,
+          "outside_air_humidity": 642,
+          "target_kw": 612,
+          "temperature_c": 642,
+          "grid_hours": 744,
+          "complete": 601
+        },
+        "2022-09-01": {
+          "it_power_kw": 720,
+          "cooling_kw": 720,
+          "hvac_kw": 720,
+          "pump_kw": 720,
+          "outside_air_humidity": 371,
+          "target_kw": 720,
+          "temperature_c": 371,
+          "grid_hours": 720,
+          "complete": 371
+        },
+        "2022-10-01": {
+          "it_power_kw": 729,
+          "cooling_kw": 729,
+          "hvac_kw": 729,
+          "pump_kw": 729,
+          "outside_air_humidity": 474,
+          "target_kw": 729,
+          "temperature_c": 474,
+          "grid_hours": 744,
+          "complete": 470
+        },
+        "2022-11-01": {
+          "it_power_kw": 720,
+          "cooling_kw": 720,
+          "hvac_kw": 720,
+          "pump_kw": 720,
+          "outside_air_humidity": 708,
+          "target_kw": 720,
+          "temperature_c": 708,
+          "grid_hours": 720,
+          "complete": 708
+        },
+        "2022-12-01": {
+          "it_power_kw": 480,
+          "cooling_kw": 480,
+          "hvac_kw": 480,
+          "pump_kw": 480,
+          "outside_air_humidity": 686,
+          "target_kw": 480,
+          "temperature_c": 686,
+          "grid_hours": 744,
+          "complete": 456
+        },
+        "2023-01-01": {
+          "it_power_kw": 744,
+          "cooling_kw": 744,
+          "hvac_kw": 744,
+          "pump_kw": 744,
+          "outside_air_humidity": 715,
+          "target_kw": 744,
+          "temperature_c": 715,
+          "grid_hours": 744,
+          "complete": 715
+        },
+        "2023-02-01": {
+          "it_power_kw": 381,
+          "cooling_kw": 381,
+          "hvac_kw": 381,
+          "pump_kw": 381,
+          "outside_air_humidity": 646,
+          "target_kw": 381,
+          "temperature_c": 646,
+          "grid_hours": 672,
+          "complete": 375
+        },
+        "2023-03-01": {
+          "it_power_kw": 733,
+          "cooling_kw": 733,
+          "hvac_kw": 733,
+          "pump_kw": 733,
+          "outside_air_humidity": 733,
+          "target_kw": 733,
+          "temperature_c": 733,
+          "grid_hours": 744,
+          "complete": 722
+        },
+        "2023-04-01": {
+          "it_power_kw": 692,
+          "cooling_kw": 692,
+          "hvac_kw": 692,
+          "pump_kw": 692,
+          "outside_air_humidity": 709,
+          "target_kw": 692,
+          "temperature_c": 709,
+          "grid_hours": 720,
+          "complete": 682
+        },
+        "2023-05-01": {
+          "it_power_kw": 729,
+          "cooling_kw": 729,
+          "hvac_kw": 729,
+          "pump_kw": 729,
+          "outside_air_humidity": 735,
+          "target_kw": 729,
+          "temperature_c": 735,
+          "grid_hours": 744,
+          "complete": 720
+        },
+        "2023-06-01": {
+          "it_power_kw": 707,
+          "cooling_kw": 707,
+          "hvac_kw": 707,
+          "pump_kw": 707,
+          "outside_air_humidity": 641,
+          "target_kw": 707,
+          "temperature_c": 641,
+          "grid_hours": 720,
+          "complete": 641
+        },
+        "2023-07-01": {
+          "it_power_kw": 744,
+          "cooling_kw": 744,
+          "hvac_kw": 744,
+          "pump_kw": 744,
+          "outside_air_humidity": 719,
+          "target_kw": 744,
+          "temperature_c": 719,
+          "grid_hours": 744,
+          "complete": 719
+        },
+        "2023-08-01": {
+          "it_power_kw": 739,
+          "cooling_kw": 739,
+          "hvac_kw": 739,
+          "pump_kw": 739,
+          "outside_air_humidity": 419,
+          "target_kw": 739,
+          "temperature_c": 419,
+          "grid_hours": 744,
+          "complete": 415
+        },
+        "2023-09-01": {
+          "it_power_kw": 656,
+          "cooling_kw": 656,
+          "hvac_kw": 656,
+          "pump_kw": 656,
+          "outside_air_humidity": 464,
+          "target_kw": 656,
+          "temperature_c": 464,
+          "grid_hours": 720,
+          "complete": 457
+        },
+        "2023-10-01": {
+          "it_power_kw": 646,
+          "cooling_kw": 646,
+          "hvac_kw": 646,
+          "pump_kw": 646,
+          "outside_air_humidity": 644,
+          "target_kw": 646,
+          "temperature_c": 644,
+          "grid_hours": 744,
+          "complete": 644
+        },
+        "2023-11-01": {
+          "it_power_kw": 625,
+          "cooling_kw": 625,
+          "hvac_kw": 625,
+          "pump_kw": 625,
+          "outside_air_humidity": 624,
+          "target_kw": 625,
+          "temperature_c": 624,
+          "grid_hours": 720,
+          "complete": 623
+        },
+        "2023-12-01": {
+          "it_power_kw": 741,
+          "cooling_kw": 741,
+          "hvac_kw": 741,
+          "pump_kw": 741,
+          "outside_air_humidity": 743,
+          "target_kw": 741,
+          "temperature_c": 743,
+          "grid_hours": 744,
+          "complete": 741
+        },
+        "2024-01-01": {
+          "it_power_kw": 691,
+          "cooling_kw": 691,
+          "hvac_kw": 691,
+          "pump_kw": 691,
+          "outside_air_humidity": 691,
+          "target_kw": 691,
+          "temperature_c": 691,
+          "grid_hours": 744,
+          "complete": 691
+        },
+        "2024-02-01": {
+          "it_power_kw": 692,
+          "cooling_kw": 692,
+          "hvac_kw": 692,
+          "pump_kw": 692,
+          "outside_air_humidity": 692,
+          "target_kw": 692,
+          "temperature_c": 692,
+          "grid_hours": 696,
+          "complete": 692
+        },
+        "2024-03-01": {
+          "it_power_kw": 722,
+          "cooling_kw": 722,
+          "hvac_kw": 722,
+          "pump_kw": 722,
+          "outside_air_humidity": 721,
+          "target_kw": 722,
+          "temperature_c": 721,
+          "grid_hours": 744,
+          "complete": 720
+        },
+        "2024-04-01": {
+          "it_power_kw": 628,
+          "cooling_kw": 628,
+          "hvac_kw": 628,
+          "pump_kw": 628,
+          "outside_air_humidity": 627,
+          "target_kw": 628,
+          "temperature_c": 627,
+          "grid_hours": 720,
+          "complete": 627
+        },
+        "2024-05-01": {
+          "it_power_kw": 741,
+          "cooling_kw": 741,
+          "hvac_kw": 741,
+          "pump_kw": 741,
+          "outside_air_humidity": 741,
+          "target_kw": 741,
+          "temperature_c": 741,
+          "grid_hours": 744,
+          "complete": 741
+        },
+        "2024-06-01": {
+          "it_power_kw": 720,
+          "cooling_kw": 720,
+          "hvac_kw": 720,
+          "pump_kw": 720,
+          "outside_air_humidity": 720,
+          "target_kw": 720,
+          "temperature_c": 720,
+          "grid_hours": 720,
+          "complete": 720
+        },
+        "2024-07-01": {
+          "it_power_kw": 741,
+          "cooling_kw": 741,
+          "hvac_kw": 741,
+          "pump_kw": 741,
+          "outside_air_humidity": 742,
+          "target_kw": 741,
+          "temperature_c": 742,
+          "grid_hours": 744,
+          "complete": 741
+        },
+        "2024-08-01": {
+          "it_power_kw": 666,
+          "cooling_kw": 666,
+          "hvac_kw": 666,
+          "pump_kw": 666,
+          "outside_air_humidity": 714,
+          "target_kw": 666,
+          "temperature_c": 716,
+          "grid_hours": 744,
+          "complete": 666
+        },
+        "2024-09-01": {
+          "it_power_kw": 718,
+          "cooling_kw": 718,
+          "hvac_kw": 718,
+          "pump_kw": 718,
+          "outside_air_humidity": 717,
+          "target_kw": 718,
+          "temperature_c": 717,
+          "grid_hours": 720,
+          "complete": 717
+        },
+        "2024-10-01": {
+          "it_power_kw": 680,
+          "cooling_kw": 680,
+          "hvac_kw": 680,
+          "pump_kw": 680,
+          "outside_air_humidity": 695,
+          "target_kw": 680,
+          "temperature_c": 695,
+          "grid_hours": 744,
+          "complete": 680
+        },
+        "2024-11-01": {
+          "it_power_kw": 715,
+          "cooling_kw": 715,
+          "hvac_kw": 715,
+          "pump_kw": 715,
+          "outside_air_humidity": 716,
+          "target_kw": 715,
+          "temperature_c": 716,
+          "grid_hours": 720,
+          "complete": 715
+        },
+        "2024-12-01": {
+          "it_power_kw": 744,
+          "cooling_kw": 744,
+          "hvac_kw": 744,
+          "pump_kw": 744,
+          "outside_air_humidity": 744,
+          "target_kw": 744,
+          "temperature_c": 744,
+          "grid_hours": 744,
+          "complete": 744
+        },
+        "2025-01-01": {
+          "it_power_kw": 744,
+          "cooling_kw": 744,
+          "hvac_kw": 744,
+          "pump_kw": 744,
+          "outside_air_humidity": 744,
+          "target_kw": 744,
+          "temperature_c": 744,
+          "grid_hours": 744,
+          "complete": 744
+        },
+        "2025-02-01": {
+          "it_power_kw": 672,
+          "cooling_kw": 672,
+          "hvac_kw": 672,
+          "pump_kw": 672,
+          "outside_air_humidity": 671,
+          "target_kw": 672,
+          "temperature_c": 671,
+          "grid_hours": 672,
+          "complete": 671
+        },
+        "2025-03-01": {
+          "it_power_kw": 741,
+          "cooling_kw": 741,
+          "hvac_kw": 741,
+          "pump_kw": 741,
+          "outside_air_humidity": 743,
+          "target_kw": 741,
+          "temperature_c": 743,
+          "grid_hours": 744,
+          "complete": 741
+        },
+        "2025-04-01": {
+          "it_power_kw": 720,
+          "cooling_kw": 720,
+          "hvac_kw": 720,
+          "pump_kw": 720,
+          "outside_air_humidity": 720,
+          "target_kw": 720,
+          "temperature_c": 720,
+          "grid_hours": 720,
+          "complete": 720
+        },
+        "2025-05-01": {
+          "it_power_kw": 739,
+          "cooling_kw": 739,
+          "hvac_kw": 739,
+          "pump_kw": 739,
+          "outside_air_humidity": 739,
+          "target_kw": 739,
+          "temperature_c": 739,
+          "grid_hours": 744,
+          "complete": 739
+        },
+        "2025-06-01": {
+          "it_power_kw": 618,
+          "cooling_kw": 618,
+          "hvac_kw": 618,
+          "pump_kw": 618,
+          "outside_air_humidity": 619,
+          "target_kw": 618,
+          "temperature_c": 619,
+          "grid_hours": 720,
+          "complete": 618
+        },
+        "2025-07-01": {
+          "it_power_kw": 702,
+          "cooling_kw": 702,
+          "hvac_kw": 702,
+          "pump_kw": 702,
+          "outside_air_humidity": 702,
+          "target_kw": 702,
+          "temperature_c": 702,
+          "grid_hours": 744,
+          "complete": 702
+        },
+        "2025-08-01": {
+          "it_power_kw": 676,
+          "cooling_kw": 676,
+          "hvac_kw": 676,
+          "pump_kw": 676,
+          "outside_air_humidity": 677,
+          "target_kw": 676,
+          "temperature_c": 677,
+          "grid_hours": 677,
+          "complete": 676
+        }
+      }
+    }
+  },
+  "target_fields_kw": [
+    "cooling_kw",
+    "hvac_kw",
+    "pump_kw"
+  ],
+  "python": "3.11.5",
+  "versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "pyarrow": "26.0.1",
+    "matplotlib": "3.11.2",
+    "threadpoolctl": "3.8.0",
+    "pyyaml": "6.0.4"
+  },
+  "completed_utc": "2026-12-31T06:23:02.214509+00:00",
+  "seconds": 15.092679800000042
+}
