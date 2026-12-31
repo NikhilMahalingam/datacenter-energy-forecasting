@@ -34,9 +34,20 @@ def configurations(config: dict) -> None:
 
 def evaluate(hourly: pd.DataFrame, config: dict):
     configurations(config)
-    scheme, folds = evaluation_folds(hourly, config["initial_months"], config["year_completeness"])
+    if "test_start" in config or "test_end" in config:
+        if not {"test_start", "test_end"} <= config.keys():
+            raise ValueError("Specify both test_start and test_end")
+        start = pd.Timestamp(config["test_start"], tz=hourly.index.tz)
+        end = pd.Timestamp(config["test_end"], tz=hourly.index.tz)
+        if start >= end or any(t.day != 1 or t != t.normalize() for t in (start, end)):
+            raise ValueError("Expected ordered month boundaries")
+        if end > hourly.index.max() or start <= hourly.index.min():
+            raise ValueError("Test window requires earlier history and full date coverage")
+        scheme, folds = "fixed_window", [Fold(f"{start:%Y-%m}_to_{end:%Y-%m}_exclusive", start, end)]
+    else:
+        scheme, folds = evaluation_folds(hourly, config["initial_months"], config["year_completeness"])
     if config.get("monthly_retraining", False):
-        if scheme != "last_complete_year":
+        if scheme not in {"last_complete_year", "fixed_window"}:
             raise ValueError("Monthly comparison requires a qualifying annual holdout")
         # Partition the same target year. split() enforces the embargo at each first issue.
         boundaries = pd.date_range(folds[0].start, folds[0].end, freq="MS")

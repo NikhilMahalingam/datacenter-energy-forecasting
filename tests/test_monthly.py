@@ -27,3 +27,13 @@ def test_monthly_refits_cover_same_year_and_obey_embargo(monkeypatch):
         assert all(a < b for a, b in zip(sizes, sizes[1:]))
     with pytest.raises(ValueError, match="annual holdout"):
         experiment.evaluate(hourly.iloc[:500], config)
+
+    config.update(test_start="2025-01-01", test_end="2025-08-01")
+    validation, report = experiment.evaluate(hourly, config)
+    assert len(report["folds"]) == 14
+    assert validation.target_start.min() == pd.Timestamp("2025-01-01")
+    assert validation.target_end.max() == pd.Timestamp("2025-08-01")
+    fixed, _ = experiment.evaluate(hourly, dict(config, monthly_retraining=False))
+    pd.testing.assert_frame_equal(validation.drop(columns="fold"), fixed.drop(columns="fold"))
+    with pytest.raises(ValueError, match="month boundaries"):
+        experiment.evaluate(hourly, dict(config, test_end="2025-08-02"))

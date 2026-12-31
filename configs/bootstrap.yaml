@@ -1,0 +1,5 @@
+seed: 42
+replicates: 10000
+confidence: 0.95
+primary_days: 7
+sensitivity_days: [3, 14]
