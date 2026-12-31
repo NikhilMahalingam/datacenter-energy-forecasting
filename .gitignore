@@ -16,4 +16,6 @@ results/figures/*
 !results/figures/temperature_bins.csv
 !results/monthly/
 !results/comparison/
+!results/2025/
+!results/validation/
 results/**/*.png
